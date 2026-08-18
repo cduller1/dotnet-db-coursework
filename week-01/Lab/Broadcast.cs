@@ -38,7 +38,7 @@ public static class Broadcast
     //   2:15 AM  →  225        // in minutes past midnight: 2:15 is 135, and 6:00 is 360
     public static int MinutesUntilSunrise(int hour, int minute)
     {
-        return 0;
+        return 360 - (hour * 60 + minute);
     }
 
     // TODO — Task 4.
@@ -49,7 +49,7 @@ public static class Broadcast
     //    generator bug from the demo, arriving in your own code.
     public static double HoursOnAir(int minutes)
     {
-        return 0;
+        return minutes / 60.0;
     }
 
     // TODO — Task 5.
@@ -58,6 +58,6 @@ public static class Broadcast
     // Return true when the given hour (0–23) falls in the overnight block.
     public static bool IsOvernight(int hour)
     {
-        return false;
+        return true ? hour >= 22 || hour <= 5 : false;
     }
 }
