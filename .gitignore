@@ -1,0 +1,5 @@
+bin/
+obj/
+Lab.Checks/
+Homework.Checks/
+.vscode/
