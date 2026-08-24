@@ -17,7 +17,7 @@ public static class Station
 
     public static string SignOn()
     {
-        return "KCKD";      // ← yours
+        return $"{CallSign()} signing on from {City()}";      // ← yours
     }
 
     public static int MinutesUntilSignOff(int hour, int minute)

@@ -6,5 +6,5 @@
 //
 // Check yourself as you go, from your coursework folder:  dotnet test week-01/Homework.Checks
 
-Console.WriteLine($"{Station.CallSign()} signing on from {Station.City()}");
+Console.WriteLine(Station.SignOn());
 Console.WriteLine($"{Station.MinutesUntilSignOff(2, 30)} minutes until sign-off.");
