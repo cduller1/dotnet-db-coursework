@@ -12,16 +12,16 @@ public static class Station
 
     public static int SignOffHour()
     {
-        return 0;       // ← yours
+        return 6;       // ← yours
     }
 
     public static string SignOn()
     {
-        return "";      // ← yours
+        return "KCKD";      // ← yours
     }
 
     public static int MinutesUntilSignOff(int hour, int minute)
     {
-        return 0;       // ← yours
+        return 360 - (hour * 60 + minute);       // ← yours
     }
 }
