@@ -21,13 +21,13 @@ public static class CallerLine
     // That's the desk's word for a caller who won't say. Spelling matters —
     // the on-air line in Task 5 is built from it.
     public static string CallerName(string? typed)
-{
+    {
     if (string.IsNullOrWhiteSpace(typed))
     {
         return "some night owl";
     }
     return typed.Trim();
-}
+    }
     // TODO — Task 3.
     // Ray drives the same stretch of interstate every night, and his stretch
     // runs from mile 1 to mile 400. Given whatever the DJ typed when Ray said
@@ -36,7 +36,7 @@ public static class CallerLine
     //    one that asks first: int.TryParse. The notes show it done.
     public static bool IsOnTheStretch(string? typed)
     {
-        return false;
+        return int.TryParse(typed, out int mile) && mile >= 1 && mile <= 400;
     }
 
     // ✅ Task 4 — already written, by the day shift. It works every single
