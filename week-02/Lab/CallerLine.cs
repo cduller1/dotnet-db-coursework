@@ -36,7 +36,7 @@ public static class CallerLine
     //    one that asks first: int.TryParse. The notes show it done.
     public static bool IsOnTheStretch(string? typed)
     {
-        return int.TryParse(typed, out int mile) && mile >= 1 && mile <= 400;
+        return int.TryParse(typed, out int marker) && marker >= 1 && marker <= 400;
     }
 
     // ✅ Task 4 — already written, by the day shift. It works every single
@@ -48,8 +48,11 @@ public static class CallerLine
     //        "Ray's out there somewhere. He'll call back."
     public static string WhereIsRay(string? typed)
     {
-        int marker = int.Parse(typed ?? "");
-        return $"Ray at mile {marker} - {400 - marker} to go on his stretch.";
+        if (int.TryParse(typed, out int marker) && marker >= 1 && marker <= 400)
+        {
+            return $"Ray at mile {marker} - {400 - marker} to go on his stretch.";
+        }
+        return "Ray's out there somewhere. He'll call back.";
     }
 
     // TODO — Task 5.
@@ -60,6 +63,6 @@ public static class CallerLine
     //         For Dorothy: something with strings.
     public static string TakeRequest(string? name, string? request)
     {
-        return "";
+        return " For " + CallerName(name) + ": " + (string.IsNullOrWhiteSpace(request) ? "dealer's choice" : request.Trim());
     }
 }
