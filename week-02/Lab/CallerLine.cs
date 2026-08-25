@@ -21,9 +21,13 @@ public static class CallerLine
     // That's the desk's word for a caller who won't say. Spelling matters —
     // the on-air line in Task 5 is built from it.
     public static string CallerName(string? typed)
+{
+    if (string.IsNullOrWhiteSpace(typed))
     {
-        return "";
+        return "some night owl";
     }
+    return typed.Trim();
+}
 
     // TODO — Task 3.
     // Ray drives the same stretch of interstate every night, and his stretch
