@@ -28,7 +28,6 @@ public static class CallerLine
     }
     return typed.Trim();
 }
-
     // TODO — Task 3.
     // Ray drives the same stretch of interstate every night, and his stretch
     // runs from mile 1 to mile 400. Given whatever the DJ typed when Ray said
