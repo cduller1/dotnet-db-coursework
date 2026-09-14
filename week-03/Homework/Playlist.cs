@@ -25,7 +25,8 @@ public static class Playlist
     // Somebody who has never called has called 0 times — and asking must not crash.
     public static int TimesCalled(string? caller)
     {
-        return 0;   // ← yours. Blank fails check 3, on purpose.
+        caller = Switchboard.CallerName(caller);
+        return Regulars.GetValueOrDefault(caller, 0);   // ← yours. Blank fails check 3, on purpose.
     }
 
     // TODO — Task 4. The station's last line of the night.
