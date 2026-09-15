@@ -1,5 +1,5 @@
 public static class Playlist
-{
+{ 
     // Every call of the night, in order — each item is the ON-AIR LINE,
     // the same string Take hands back.
     public static List<string> Tonight = new List<string>();
@@ -18,6 +18,14 @@ public static class Playlist
         caller = Switchboard.CallerName(caller);
         string onAirLine = $"{caller} wants to hear {request}";
         Tonight.Add(onAirLine);
+        if (Regulars.ContainsKey(caller))
+        {
+            Regulars[caller]++;
+        }
+        else
+        {
+            Regulars[caller] = 1;
+        }
         return onAirLine;   // ← yours. Blank fails check 2, on purpose.
     }
 
@@ -35,9 +43,11 @@ public static class Playlist
     {
         if (Tonight.Count == 0)
         {
-            return "No calls tonight.";
+            return "That's all for tonight, folks! See you next time.";
         }
-
-        return $"That's all for tonight, folks! See you next time.";
+        else
+        {
+            return $"That's all for tonight, folks! {Tonight.Count} calls came in.";
+        }
     }
 }
