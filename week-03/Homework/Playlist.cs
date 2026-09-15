@@ -33,6 +33,11 @@ public static class Playlist
     // Two shapes: a night when nobody rang, and a night when they did.
     public static string SignOff()
     {
-        return "";   // ← yours. Blank fails check 4, on purpose.
+        if (Tonight.Count == 0)
+        {
+            return "No calls tonight.";
+        }
+
+        return $"That's all for tonight, folks! See you next time.";
     }
 }
