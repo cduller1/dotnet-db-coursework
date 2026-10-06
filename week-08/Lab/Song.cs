@@ -4,6 +4,7 @@
 //  Weeks 4 and 6, FINISHED. Exactly one line of this file changes
 //  tonight, and it is a line you ADD rather than one you repair.
 // ═══════════════════════════════════════════════════════════════════
+using System.Text.Json.Serialization;
 
 public class Song : IScheduleItem
 {
@@ -34,6 +35,8 @@ public class Song : IScheduleItem
 
     // TODO — Task 4: this number goes into the file and does not come back
     // out of it. One line above this one is what changes that. (check 4)
+
+    [JsonInclude]
     public int PlaysTonight { get; private set; }
 
     public void Play()

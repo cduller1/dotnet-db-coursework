@@ -60,4 +60,25 @@ public class DeskTests
     // Check:          Assert.Equal — what should PlaysTonight say?
     //
     // Write it, run it, and watch it fail before you touch Song.cs.
+    [Fact]
+public void ACartRemembersItsPlays()
+{
+    string path = Path.Combine(Path.GetTempPath(), "kdxr-mine-rotation.json");
+    File.Delete(path);
+
+    Song nightjar = new Song("Nightjar", "The Lamplighters", 227);
+    nightjar.Play();
+    nightjar.Play();
+
+    Rotation rotation = new Rotation();
+    rotation.Add(nightjar);
+    rotation.Save(path);
+
+    Rotation reopened = new Rotation();
+    reopened.Load(path);
+
+    Assert.Equal(1, reopened.Count);
+    Assert.Equal(2, reopened.All()[0].PlaysTonight);
+}
+
 }
