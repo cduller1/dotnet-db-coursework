@@ -51,7 +51,25 @@ public class Rotation
     // TODO — Task 3: the same trip, backwards. Ask whether the file is even
     // there first — a desk that has never been signed off has no file, and
     // that is a first night rather than a failure. (check 3)
-    public void Load(string path)
+        public void Load(string path)
     {
+        if (!File.Exists(path))
+        {
+            return;
+        }
+
+        List<Song>? loaded = JsonSerializer.Deserialize<List<Song>>(File.ReadAllText(path));
+
+        if (loaded == null)
+        {
+            return;
+        }
+
+        _songs.Clear();
+
+        foreach (Song song in loaded)
+        {
+            _songs.Add(song);
+        }
     }
 }

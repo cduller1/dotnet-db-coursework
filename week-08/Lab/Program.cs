@@ -82,6 +82,7 @@ rotation.Add(longWayRound);
 // variables above, because after a Load those variables are last night's
 // objects and the rotation is holding this night's. The hour and the
 // rotation have to hold the same carts, or a play lands on the wrong one.
+rotation.Load(rotationFile);
 List<Song> carts = rotation.All();
 
 // The switchboard, and the night up to now. Yours, from week 5.
