@@ -36,18 +36,11 @@ public class Rotation
     // TODO — Task 1. The cart with this title, or nothing at all. It works:
     // the desk's [f] key calls it. Write your fact about it FIRST, then make
     // the five lines of loop one line.
-    public Song? Find(string title)
+        public Song? Find(string title)
     {
-        foreach (Song song in _songs)
-        {
-            if (song.Title == title)
-            {
-                return song;
-            }
-        }
-
-        return null;
+        return _songs.FirstOrDefault(song => song.Title == title);
     }
+    
 
     // The path is handed in and never written down in here. Where a file goes
     // is a fact about the machine the program is running on, and this class
@@ -82,6 +75,11 @@ public class Rotation
         foreach (Song song in loaded)
         {
             _songs.Add(song);
+                    
+            _songs.Clear();
+
+            _songs.AddRange(loaded);
+    
         }
     }
 

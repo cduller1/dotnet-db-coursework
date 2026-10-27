@@ -30,15 +30,7 @@ public class Switchboard
     // Walk the board; hand back the caller, or nothing.
     public Caller? Find(string name)
     {
-        foreach (Caller caller in _callers)
-        {
-            if (caller.Name == name)
-            {
-                return caller;
-            }
-        }
-
-        return null;
+        return _callers.FirstOrDefault(caller => caller.Name == name);
     }
 
     // One door for "a call came in". Take hands back THE caller on the
@@ -82,10 +74,7 @@ public class Switchboard
 
         _callers.Clear();
 
-        foreach (Caller caller in loaded)
-        {
-            _callers.Add(caller);
-        }
+        _callers.AddRange(loaded);
     }
 
     // ── the night's numbers ────────────────────────────────────────────────
@@ -94,24 +83,24 @@ public class Switchboard
     // Every call the desk has taken tonight, added up.
     public int TotalCalls
     {
-        get { return 0; }
+        get { return _callers.Sum(caller => caller.CallsTonight); }
     }
 
     // The callers who have rung more than this many times.
     public List<Caller> CalledMoreThan(int calls)
     {
-        return new List<Caller>();
+        return _callers.Where(caller => caller.CallsTonight > calls).ToList();
     }
 
     // The n callers who have rung most, busiest first.
     public List<Caller> Busiest(int n)
     {
-        return new List<Caller>();
+        return _callers.OrderByDescending(caller => caller.CallsTonight).Take(n).ToList();
     }
 
     // The name of whoever has rung most.
     public string TheRegular()
     {
-        return "";
+        return _callers.MaxBy(caller => caller.CallsTonight)?.Name ?? "nobody yet";
     }
 }

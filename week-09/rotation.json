@@ -1,0 +1,29 @@
+[
+  {
+    "Title": "Nightjar",
+    "Artist": "The Lamplighters",
+    "Seconds": 227,
+    "Length": "3:47",
+    "PlaysTonight": 0,
+    "Kind": "SONG",
+    "Cue": "Nightjar - The Lamplighters"
+  },
+  {
+    "Title": "Slack Water",
+    "Artist": "Marguerite Vance",
+    "Seconds": 252,
+    "Length": "4:12",
+    "PlaysTonight": 0,
+    "Kind": "SONG",
+    "Cue": "Slack Water - Marguerite Vance"
+  },
+  {
+    "Title": "Long Way Round",
+    "Artist": "The Ferrymen",
+    "Seconds": 331,
+    "Length": "5:31",
+    "PlaysTonight": 0,
+    "Kind": "SONG",
+    "Cue": "Long Way Round - The Ferrymen"
+  }
+]

@@ -68,4 +68,14 @@ public class DeskTests
     // TODO — Task 1. One fact about Rotation.Find: it hands back the cart the
     // rotation is holding, and null for a title nobody has. Write it BEFORE
     // you touch Find.
+        [Fact]
+    public void FindHandsBackTheCartOrNothing()
+    {
+        Rotation rotation = new Rotation();
+        Song nightjar = new Song("Nightjar", "The Lamplighters", 227);
+        rotation.Add(nightjar);
+
+        Assert.Same(nightjar, rotation.Find("Nightjar"));
+        Assert.Null(rotation.Find("Owl Hours"));
+    }
 }

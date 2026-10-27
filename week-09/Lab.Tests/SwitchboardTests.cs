@@ -26,4 +26,13 @@ public class SwitchboardTests
         Assert.Equal(1, reopened.Count);
         Assert.Equal(4, reopened.Find("Dorothy")!.CallsTonight);
     }
+    [Fact]
+    public void FindHandsBackTheCallerOrNothing()
+    {
+        Switchboard board = new Switchboard();
+        Caller dorothy = board.Take("Dorothy");
+
+        Assert.Same(dorothy, board.Find("Dorothy"));
+        Assert.Null(board.Find("Ray"));
+    }
 }
