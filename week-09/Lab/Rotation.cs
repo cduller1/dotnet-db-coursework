@@ -85,9 +85,9 @@ public class Rotation
 
     // TODO — Task 2. Every cart longer than the number of seconds handed in,
     // in the rotation's own order.
-    public List<Song> LongerThan(int seconds)
+        public List<Song> LongerThan(int seconds)
     {
-        return new List<Song>();
+        return _songs.Where(song => song.Seconds > seconds).ToList();
     }
 
     // TODO — Task 3. Just the titles, one per cart, in the rotation's own

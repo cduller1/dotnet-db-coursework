@@ -31,14 +31,7 @@ public class Hour
     {
         get
         {
-            int total = 0;
-
-            foreach (IScheduleItem item in _items)
-            {
-                total += item.Seconds;
-            }
-
-            return total;
+            return _items.Sum(item => item.Seconds);
         }
     }
 
@@ -63,6 +56,6 @@ public class Hour
     // to the hour. Your instructor writes this one live in class.
     public List<string> RunningOrder()
     {
-        return new List<string>();
+        return _items.Select(item => $"{item.Kind} - {item.Cue}").ToList();
     }
 }
