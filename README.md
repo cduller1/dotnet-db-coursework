@@ -21,6 +21,3 @@ This repository contains my work for the semester. Each week’s folder (`week-0
 ## Week 3 — Collections (upcoming)
 - Will extend the station to keep a list of calls and explore memory cost.
 
----
-
-If you want, I can also write a more stylized, humorous, or more formal version.
